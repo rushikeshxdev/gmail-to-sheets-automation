@@ -1,0 +1,19 @@
+# Core Google API libraries
+google-auth-oauthlib==1.2.0
+google-api-python-client==2.111.0
+google-auth-httplib2==0.2.0
+
+# Data handling
+pandas==2.1.4
+
+# HTML parsing for email content
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# Testing libraries (for comprehensive testing)
+pytest==7.4.3
+pytest-cov==4.1.0
+hypothesis==6.92.1
+
+# Logging and utilities
+python-dateutil==2.8.2

@@ -1,0 +1,182 @@
+=================================================================
+GITHUB PUSH COMMANDS - Quick Reference
+Gmail-to-Sheets Automation Project
+=================================================================
+
+STEP 1: NAVIGATE TO PROJECT
+---------------------------
+cd C:\Users\RUSHIKESH\Desktop\gmail-to-sheets\gmail-to-sheets
+
+
+STEP 2: INITIALIZE GIT (First Time Only)
+-----------------------------------------
+git init
+git config --global user.name "Rushikesh Randive"
+git config --global user.email "rushirandive09@gmail.com"
+
+
+STEP 3: VERIFY SENSITIVE FILES ARE PROTECTED
+---------------------------------------------
+# Check .gitignore is working
+git check-ignore credentials/credentials.json
+git check-ignore credentials/token.json
+git check-ignore config.py
+git check-ignore processed_ids.json
+
+# Should output the filenames if properly ignored
+
+
+STEP 4: ADD FILES TO GIT
+-------------------------
+git add .
+git status
+
+# IMPORTANT: Verify these files are NOT in green:
+# - credentials/credentials.json
+# - credentials/token.json
+# - config.py
+# - processed_ids.json
+
+
+STEP 5: CREATE FIRST COMMIT
+----------------------------
+git commit -m "Initial commit: Gmail-to-Sheets automation system
+
+- Implemented OAuth 2.0 authentication with user credentials
+- Gmail API integration for fetching unread emails
+- Google Sheets API integration for data logging
+- Email parsing with HTML to plain text conversion
+- Duplicate prevention using JSON-based state management
+- Comprehensive documentation with architecture diagrams
+- Tested with 300 real emails (100% success rate)"
+
+
+STEP 6: CREATE GITHUB REPOSITORY
+---------------------------------
+1. Go to: https://github.com
+2. Click "+" → "New repository"
+3. Name: gmail-to-sheets-automation
+4. Description: Python automation system that reads unread emails from Gmail and logs them to Google Sheets using OAuth 2.0
+5. Public or Private (your choice)
+6. DO NOT initialize with README
+7. Click "Create repository"
+8. Copy the repository URL (looks like):
+   https://github.com/YOUR_USERNAME/gmail-to-sheets-automation.git
+
+
+STEP 7: CONNECT TO GITHUB
+--------------------------
+# Replace YOUR_USERNAME with your actual GitHub username
+git remote add origin https://github.com/YOUR_USERNAME/gmail-to-sheets-automation.git
+
+# Verify
+git remote -v
+
+
+STEP 8: PUSH TO GITHUB
+-----------------------
+git branch -M main
+git push -u origin main
+
+# You'll be prompted for:
+# Username: your GitHub username
+# Password: use Personal Access Token (NOT your password)
+
+# Get Personal Access Token:
+# 1. Go to: https://github.com/settings/tokens
+# 2. Generate new token (classic)
+# 3. Select scope: repo
+# 4. Copy token and use as password
+
+
+STEP 9: VERIFY ON GITHUB
+-------------------------
+1. Go to: https://github.com/YOUR_USERNAME/gmail-to-sheets-automation
+2. Check all files are there
+3. Verify README displays correctly
+4. Confirm NO sensitive files visible:
+   - credentials/credentials.json should NOT be there
+   - config.py should NOT be there
+   - processed_ids.json should NOT be there
+
+
+=================================================================
+MAKING UPDATES LATER
+=================================================================
+
+# After making changes to files:
+git add .
+git commit -m "Update: description of changes"
+git push
+
+
+=================================================================
+TROUBLESHOOTING
+=================================================================
+
+# If you see sensitive files in git status:
+git reset HEAD credentials/credentials.json
+git reset HEAD config.py
+
+# If authentication fails:
+# Use Personal Access Token from: https://github.com/settings/tokens
+
+# If you need to change remote URL:
+git remote set-url origin https://github.com/YOUR_USERNAME/gmail-to-sheets-automation.git
+
+# To see what's in .gitignore:
+cat .gitignore
+
+# To see current git status:
+git status
+
+# To see commit history:
+git log --oneline
+
+
+=================================================================
+IMPORTANT REMINDERS
+=================================================================
+
+✅ ALWAYS check git status before committing
+✅ NEVER commit credentials/credentials.json
+✅ NEVER commit config.py (use config.example.py instead)
+✅ NEVER commit processed_ids.json
+✅ Review screenshots for sensitive data before pushing
+✅ Use Personal Access Token, not password
+✅ Verify on GitHub after pushing
+
+
+=================================================================
+REPOSITORY URL FORMAT
+=================================================================
+
+Your repository will be at:
+https://github.com/YOUR_USERNAME/gmail-to-sheets-automation
+
+Replace YOUR_USERNAME with your actual GitHub username
+
+
+=================================================================
+FOR INTERNSHIP SUBMISSION
+=================================================================
+
+Include this in your submission email:
+
+"GitHub Repository: https://github.com/YOUR_USERNAME/gmail-to-sheets-automation
+
+The repository contains:
+- Complete source code
+- Comprehensive documentation with architecture diagrams
+- Proof materials (screenshots)
+- Setup instructions for reproduction
+
+Note: Sensitive files (credentials, tokens) are excluded via .gitignore
+for security. A config.example.py template is provided."
+
+
+=================================================================
+Last Updated: January 14, 2026
+Author: Rushikesh Randive
+Email: rushirandive09@gmail.com
+=================================================================
