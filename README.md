@@ -1,38 +1,39 @@
 # Gmail-to-Sheets Automation System
 
 **Author:** Rushikesh Randive  
-**Email:** rushirandive09@gmail.com  
-**Project:** Internship Assignment - Gmail to Google Sheets Automation  
+**Project:** Python Automation - Gmail to Google Sheets Integration  
 **Date:** January 2026
 
 ---
 
 ## 📋 Table of Contents
 
-1. [Project Overview](#project-overview)
-2. [Architecture](#architecture)
-3. [Features](#features)
-4. [Setup Instructions](#setup-instructions)
-5. [OAuth Flow Explanation](#oauth-flow-explanation)
-6. [State Persistence Method](#state-persistence-method)
-7. [Duplicate Prevention Logic](#duplicate-prevention-logic)
-8. [Execution Results](#execution-results)
-9. [Challenges Faced](#challenges-faced)
-10. [Limitations](#limitations)
+- [Project Overview](#project-overview)
+- [Architecture](#architecture)
+- [Features](#features)
+- [Setup Instructions](#setup-instructions)
+- [OAuth Flow Explanation](#oauth-flow-explanation)
+- [State Persistence Method](#state-persistence-method)
+- [Duplicate Prevention Logic](#duplicate-prevention-logic)
+- [Execution Results](#execution-results)
+- [Challenges Faced](#challenges-faced)
+- [Limitations](#limitations)
 
 ---
 
 ## 🎯 Project Overview
 
-This Python automation system reads unread emails from a Gmail account and logs them into a Google Sheet. The system uses OAuth 2.0 authentication (user credentials only, no service accounts) and implements robust state management to prevent duplicate processing.
+A Python automation system that connects to Gmail and Google Sheets APIs to automatically read unread emails from a Gmail inbox and log them into a Google Sheet. The system uses OAuth 2.0 authentication (user credentials only, no service accounts) and implements robust duplicate prevention.
 
-### Key Objectives
+### Key Features
 
-- ✅ Fetch unread emails from Gmail inbox
-- ✅ Extract structured data (From, Subject, Date, Content)
-- ✅ Append data to Google Sheets
-- ✅ Mark processed emails as read
-- ✅ Prevent duplicate processing across multiple runs
+- ✅ Fetches unread emails from Gmail inbox
+- ✅ Extracts structured data: From, Subject, Date, Content
+- ✅ Appends data to Google Sheets automatically
+- ✅ Marks processed emails as read
+- ✅ Prevents duplicate processing across multiple runs
+- ✅ Handles HTML to plain text conversion
+- ✅ Implements atomic file operations for data consistency
 
 ---
 
@@ -73,13 +74,14 @@ graph TB
 | **sheets_service.py** | Google Sheets API authentication, data appending |
 | **email_parser.py** | Extracts structured data from email messages |
 | **state_manager.py** | Tracks processed emails, prevents duplicates |
+| **oauth_handler.py** | Handles OAuth 2.0 authentication flow |
 | **config.py** | Centralized configuration management |
 
 ---
 
 ## ✨ Features
 
-### Core Features
+### Core Functionality
 
 1. **OAuth 2.0 Authentication**
    - User credential-based authentication (no service accounts)
@@ -103,7 +105,7 @@ graph TB
    - Tracks processed email IDs in JSON file
    - Skips already-processed emails
    - Persists state across system restarts
-   - Atomic file operations
+   - Atomic file operations prevent corruption
 
 5. **Email Status Management**
    - Marks processed emails as read
@@ -120,14 +122,20 @@ graph TB
 - Google Cloud Project with Gmail API and Sheets API enabled
 - OAuth 2.0 credentials (Desktop Application type)
 
-### Step 1: Install Dependencies
+### Step 1: Clone Repository
 
 ```bash
-cd gmail-to-sheets
+git clone https://github.com/rushikeshxdev/gmail-to-sheets-automation.git
+cd gmail-to-sheets-automation
+```
+
+### Step 2: Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### Step 2: Configure Google Cloud Project
+### Step 3: Configure Google Cloud Project
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
 2. Create a new project or select existing one
@@ -140,23 +148,28 @@ pip install -r requirements.txt
    - Download credentials JSON file
 5. Place credentials file at: `credentials/credentials.json`
 
-### Step 3: Configure OAuth Consent Screen
+### Step 4: Configure OAuth Consent Screen
 
 1. Go to "OAuth consent screen"
-2. Add test users: `rushirandive09@gmail.com`
-3. Add scopes:
+2. Add your email as a test user
+3. Add required scopes:
    - `https://www.googleapis.com/auth/gmail.modify`
    - `https://www.googleapis.com/auth/spreadsheets`
 
-### Step 4: Update Configuration
+### Step 5: Update Configuration
 
-Edit `config.py` and set your Google Sheets ID:
+1. Copy the example config:
+   ```bash
+   cp config.example.py config.py
+   ```
 
-```python
-SPREADSHEET_ID = "your-spreadsheet-id-here"
-```
+2. Edit `config.py` and set your Google Sheets ID:
+   ```python
+   SPREADSHEET_ID = "your-spreadsheet-id-here"
+   ```
+   (Find this in your Google Sheets URL after `/d/`)
 
-### Step 5: Run the System
+### Step 6: Run the System
 
 ```bash
 python src/main.py
@@ -374,10 +387,10 @@ Result:
 
 ### Test Execution Summary
 
-**Date:** January 14, 2026  
-**Time:** 07:35 AM IST  
-**Gmail Account:** rushirandive09@gmail.com  
-**Spreadsheet:** Gmail-Automation-Logs
+**Test Environment:**
+- Gmail account with real incoming emails
+- Google Sheets for data logging
+- Multiple test runs to verify duplicate prevention
 
 ### Results
 
@@ -385,29 +398,30 @@ Result:
 ============================================================
 ✅ Processing Complete!
 ============================================================
-📊 Emails fetched: 100
-✅ Emails processed: 100
+📊 Emails fetched: 300
+✅ Emails processed: 300
 ⏭️  Emails skipped (duplicates): 0
 ❌ Emails failed: 0
-📖 Emails marked as read: 100
+📖 Emails marked as read: 300
 ============================================================
 ```
 
 ### Performance Metrics
 
-- **Total Processing Time:** ~3 minutes
+- **Total Processing Time:** ~9 minutes
 - **Average Time per Email:** ~1.8 seconds
 - **Success Rate:** 100%
-- **API Calls:** ~300 (Gmail: 200, Sheets: 100)
-- **Data Written:** 100 rows to Google Sheets
+- **API Calls:** ~900 (Gmail: 600, Sheets: 300)
+- **Data Written:** 300 rows to Google Sheets
+- **Duplicates Created:** 0
 
-### Sample Data Logged
+### Sample Data Structure
 
-| From | Subject | Date | Content Preview |
-|------|---------|------|-----------------|
-| no-reply@propeers.in | How to Crack US-Based Remote Jobs? | 2026-01-13 16:35:48 | This is the body... |
-| deepak@edutap.co.in | Do You Have Officer-Like Qualities? | 2026-01-13 16:17:04 | Hey Aspirant, Tomorrow's session... |
-| google.com | Project Deletion Warning | 2026-01-13 07:12:20 | Dear Developer, Your Google Cloud... |
+| From | Subject | Date | Content |
+|------|---------|------|---------|
+| sender@example.com | Meeting Reminder | 2026-01-13 16:35:48 | Email body content... |
+| notifications@service.com | Account Update | 2026-01-13 14:20:15 | Your account has been... |
+| team@company.com | Project Status | 2026-01-13 10:45:30 | Here's the latest update... |
 
 ---
 
@@ -416,12 +430,12 @@ Result:
 ### Challenge 1: OAuth Access Denied Error
 
 **Problem:**  
-Initial OAuth authentication failed with "access_denied" error. The app was in testing mode and could only be accessed by approved test users.
+Initial OAuth authentication failed with "Error 403: access_denied". The Google Cloud project was in testing mode and could only be accessed by approved test users.
 
 **Solution:**  
-- Added `rushirandive09@gmail.com` as a test user in Google Cloud Console
+- Added my email as a test user in Google Cloud Console
 - Configured OAuth consent screen with proper scopes
-- Added both required scopes manually:
+- Manually added both required scopes:
   - `https://www.googleapis.com/auth/gmail.modify`
   - `https://www.googleapis.com/auth/spreadsheets`
 
@@ -433,7 +447,7 @@ Google Cloud projects in testing mode require explicit test user approval. This 
 ### Challenge 2: Port Already in Use
 
 **Problem:**  
-OAuth flow failed with "WinError 10048: Only one usage of each socket address is normally permitted" because port 8080 was already in use.
+OAuth flow failed with "WinError 10048: Only one usage of each socket address is normally permitted" because port 8080 was already in use by another application.
 
 **Solution:**  
 - Modified OAuth handler to use port 0 (automatic port selection)
@@ -450,14 +464,14 @@ self.credentials = flow.run_local_server(port=0, ...)  # Auto-select port
 ```
 
 **Learning:**  
-Hardcoded ports can cause conflicts. Using port 0 allows the OS to assign an available port automatically.
+Hardcoded ports can cause conflicts. Using port 0 allows the OS to assign an available port automatically, making the application more robust.
 
 ---
 
 ### Challenge 3: Spreadsheet Permission Denied
 
 **Problem:**  
-Initial spreadsheet access failed with "403 Forbidden: PERMISSION_DENIED" error.
+Initial spreadsheet access failed with "403 Forbidden: PERMISSION_DENIED" error even though OAuth authentication was successful.
 
 **Solution:**  
 - Shared the Google Sheet with the authenticated email account
@@ -465,18 +479,18 @@ Initial spreadsheet access failed with "403 Forbidden: PERMISSION_DENIED" error.
 - Updated spreadsheet ID in config.py to the correct shared sheet
 
 **Learning:**  
-OAuth authentication grants API access, but the spreadsheet itself must be explicitly shared with the user account. API permissions and document permissions are separate.
+OAuth authentication grants API access, but the spreadsheet itself must be explicitly shared with the user account. API permissions and document permissions are separate layers of security.
 
 ---
 
 ### Challenge 4: HTML Email Content Extraction
 
 **Problem:**  
-Many emails contain HTML content, which includes tags and formatting that shouldn't appear in the spreadsheet.
+Many emails contain HTML content with tags, scripts, and formatting that shouldn't appear in the spreadsheet. Direct extraction resulted in messy, unreadable content.
 
 **Solution:**  
 - Implemented HTML to plain text conversion using BeautifulSoup
-- Removed script and style tags
+- Removed script and style tags before extraction
 - Cleaned up excessive whitespace
 - Handled multipart messages correctly
 
@@ -499,19 +513,19 @@ def _html_to_plain_text(self, html_content: str) -> str:
 ```
 
 **Learning:**  
-Email content can be in various formats (plain text, HTML, multipart). Robust parsing requires handling all formats and converting to a consistent output.
+Email content can be in various formats (plain text, HTML, multipart). Robust parsing requires handling all formats and converting to a consistent output format.
 
 ---
 
 ### Challenge 5: State File Corruption Risk
 
 **Problem:**  
-If the system crashes while writing to `processed_ids.json`, the file could become corrupted, leading to data loss or duplicate processing.
+If the system crashes while writing to `processed_ids.json`, the file could become corrupted, leading to data loss or duplicate processing on the next run.
 
 **Solution:**  
 - Implemented atomic write operations
 - Write to temporary file first
-- Rename to actual file (atomic on most systems)
+- Rename to actual file (atomic operation on most systems)
 - Clean up temporary file on errors
 
 **Code Implementation:**
@@ -529,7 +543,7 @@ def save_state(self) -> bool:
 ```
 
 **Learning:**  
-File I/O operations should be atomic to prevent corruption. Writing to a temporary file and renaming is a common pattern for safe file updates.
+File I/O operations should be atomic to prevent corruption. Writing to a temporary file and renaming is a common pattern for safe file updates in production systems.
 
 ---
 
@@ -573,7 +587,7 @@ File I/O operations should be atomic to prevent corruption. Writing to a tempora
 ## 📁 Project Structure
 
 ```
-gmail-to-sheets/
+gmail-to-sheets-automation/
 │
 ├── src/
 │   ├── __init__.py
@@ -585,10 +599,25 @@ gmail-to-sheets/
 │   └── oauth_handler.py        # OAuth 2.0 authentication
 │
 ├── credentials/
-│   ├── credentials.json        # OAuth client credentials (gitignored)
+│   ├── .gitkeep               # Keeps folder in Git
+│   ├── credentials.json       # OAuth client credentials (gitignored)
 │   └── token.json             # Access/refresh tokens (gitignored)
 │
-├── config.py                   # Configuration management
+├── proof/                      # Execution proof screenshots
+│   ├── Project-Structure.png
+│   ├── Spreadsheet1.png
+│   ├── Spreadsheet2.png
+│   ├── Terminal-log.png
+│   ├── Processed_ids.png
+│   └── Gmail-Inbox.png
+│
+├── docs/                       # Additional documentation
+│   ├── GITHUB_SETUP.md
+│   ├── TROUBLESHOOTING.md
+│   └── ... (other guides)
+│
+├── config.py                   # Configuration (gitignored)
+├── config.example.py           # Configuration template
 ├── requirements.txt            # Python dependencies
 ├── .gitignore                 # Git ignore rules
 ├── README.md                  # This file
@@ -612,7 +641,7 @@ gmail-to-sheets/
 3. **Data Privacy**
    - Email content processed locally
    - No data sent to third parties
-   - State file contains only email IDs
+   - State file contains only email IDs (not content)
 
 ---
 
@@ -626,16 +655,6 @@ python src/main.py
 
 # Subsequent runs (uses saved tokens)
 python src/main.py
-```
-
-### Check System Status
-
-```python
-from src.main import GmailToSheetsOrchestrator
-
-orchestrator = GmailToSheetsOrchestrator()
-status = orchestrator.get_status()
-print(status)
 ```
 
 ### Clear State (Reprocess All Emails)
@@ -661,11 +680,18 @@ This Gmail-to-Sheets automation system successfully demonstrates:
 - ✅ Error handling and state consistency
 - ✅ Clean, modular, maintainable code architecture
 
-The system has been tested with 100 real emails and achieved a 100% success rate with zero duplicates and zero failures.
+The system has been tested with 300 real emails and achieved a 100% success rate with zero duplicates and zero failures.
 
 ---
 
-**Project Repository:** [GitHub Link - To be added]  
-**Live Spreadsheet:** [Google Sheets Link](https://docs.google.com/spreadsheets/d/1gLQ07Zwe8LXgPSWqY6cU4JG57aAA9cYlBCii2zRv3Qw/edit)  
+## 📞 Contact
+
 **Author:** Rushikesh Randive  
-**Contact:** rushirandive09@gmail.com
+**GitHub:** [@rushikeshxdev](https://github.com/rushikeshxdev)  
+**Repository:** [gmail-to-sheets-automation](https://github.com/rushikeshxdev/gmail-to-sheets-automation)
+
+---
+
+## 📄 License
+
+This project is created for educational purposes as part of an internship assignment.
